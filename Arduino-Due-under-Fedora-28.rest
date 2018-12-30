@@ -1,0 +1,17 @@
+Build the code::
+
+  $ git clone https://github.com/Adirockzz95/micropython.git micropython.git
+  # dnf install arm-none-eabi-binutils-cs arm-none-eabi-gcc-cs arm-none-eabi-newlib
+  $ make -C micropython.git/atmel-sam3x
+
+plug the Arduino Due to the programming port and flash::
+
+  $ make -C micropython.git/atmel-sam3x upload port=/dev/ttyACMX
+
+if it fails to flash, hit erase on board and then reset a few times.
+    
+To access Python interpreter on the board, plug to native port and run::
+
+  $ minicom -D /dev/ttyACMX
+
+ensure user has permission to access /dev/ttyACMX
